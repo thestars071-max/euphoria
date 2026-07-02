@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)https://dear-cuttiee.preview.emergentagent.com/for-you.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>for you, cuttiee 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./for-you_files/css2" rel="stylesheet">
+<script src="./for-you_files/saved_resource"></script>
+<style>
+  html, body { background:#fdfbf7; color:#2d2d2d; font-family:'Inter',sans-serif; overflow-x:hidden; margin:0; }
+  .serif { font-family:'Cormorant Garamond',Georgia,serif; }
+  .hand  { font-family:'Caveat',cursive; }
+  .sig   { font-family:'Dancing Script',cursive; }
+
+  /* Grain overlay */
+  .grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.7 0 0 0 0 0.55 0 0 0 0 0.5 0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+
+  /* Section backgrounds */
+  .bg-hero{background:radial-gradient(ellipse at center,transparent 40%,rgba(180,130,110,.12) 100%),linear-gradient(180deg,#fdf6ee 0%,#f9ead9 55%,#f2d4c2 100%);}
+  .bg-old{background:linear-gradient(160deg,#f2e6d2 0%,#e6d0b3 100%);}
+  .bg-present{background:linear-gradient(160deg,#fce4e0 0%,#f4c7c0 100%);}
+  .bg-future{background:linear-gradient(160deg,#e9dff2 0%,#d6c4e0 100%);}
+  .bg-lyric{background:radial-gradient(ellipse at center,#3a1a20 0%,#1c0d10 100%);}
+  .bg-envelopes{background:radial-gradient(ellipse at top,#fbeee1 0%,#f0d9c4 55%,#e3bfa5 100%);}
+  .bg-parchment{background:radial-gradient(ellipse at top,rgba(255,220,190,.5),transparent 60%),radial-gradient(ellipse at bottom,rgba(210,165,140,.35),transparent 60%),linear-gradient(180deg,#f6ead6 0%,#ecd8c0 100%);}
+  .bg-footer{background:radial-gradient(ellipse at center top,rgba(220,170,155,.35),transparent 60%),linear-gradient(180deg,#fdfbf7 0%,#f4dfd2 100%);}
+
+  /* Paper card */
+  .paper{background-color:#fefcf6;
+    background-image:radial-gradient(ellipse at top left,rgba(220,180,160,.18),transparent 60%),radial-gradient(ellipse at bottom right,rgba(230,200,170,.18),transparent 60%),repeating-linear-gradient(0deg,rgba(60,40,20,.02) 0px,rgba(60,40,20,.02) 1px,transparent 1px,transparent 6px);
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 40px -20px rgba(120,60,40,.15),inset 0 0 60px rgba(200,150,110,.08);}
+
+  /* Wax seal */
+  .wax-seal{background:radial-gradient(circle at 35% 30%,#d4796b,#9b3a2f 65%,#6b2018);
+    box-shadow:0 6px 12px rgba(80,20,15,.35),inset -3px -4px 8px rgba(0,0,0,.3),inset 3px 4px 8px rgba(255,220,210,.25);
+    color:#fff8f0;text-shadow:0 1px 1px rgba(0,0,0,.4);}
+
+  /* Floating petals/hearts */
+  @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0;}10%{opacity:.7;}100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}}
+  .petal{position:absolute;bottom:-40px;animation:floatUp linear infinite;pointer-events:none;user-select:none;}
+  @keyframes twinkle{0%,100%{opacity:.2;}50%{opacity:1;}}
+  .star{position:absolute;color:#f2d7c1;animation:twinkle ease-in-out infinite;pointer-events:none;}
+
+  /* Fade-in on reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1.1s ease,transform 1.1s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* Tabs */
+  .tab-btn{position:relative;transition:all .4s ease;}
+  .tab-btn::after{content:"";position:absolute;left:20%;right:20%;bottom:-6px;height:2px;background:#b8524a;transform:scaleX(0);transform-origin:center;transition:transform .4s ease;}
+  .tab-btn.active::after{transform:scaleX(1);}
+
+  /* Do I love you button */
+  .do-btn{background:linear-gradient(135deg,#b8524a,#7a2a2a);color:#fff8ee;
+    box-shadow:0 12px 28px -8px rgba(120,40,40,.55),inset 0 1px 0 rgba(255,240,220,.35);
+    transition:transform .35s ease,box-shadow .35s ease;}
+  .do-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 40px -10px rgba(120,40,40,.7),inset 0 1px 0 rgba(255,240,220,.45);}
+
+  /* Beat */
+  @keyframes beat{0%,100%{transform:scale(1);}30%{transform:scale(1.18);}45%{transform:scale(.95);}60%{transform:scale(1.1);}}
+  .beat{animation:beat 1.6s ease-in-out infinite;display:inline-block;}
+
+  /* Card lift */
+  .card-lift{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease;}
+  .card-lift:hover{transform:translateY(-6px);}
+
+  /* Envelope flip */
+  .flip-face{position:absolute;inset:0;transition:opacity .5s ease,transform .55s ease;}
+  .flip-face.hidden-face{opacity:0;transform:rotateY(90deg);pointer-events:none;}
+  .flip-face.visible-face{opacity:1;transform:rotateY(0);}
+
+  /* Signature */
+  .signature{font-family:'Dancing Script',cursive;font-size:2.2rem;color:#7a2a2a;transform:rotate(-4deg);display:inline-block;}
+
+  /* Ornament divider */
+  .ornament{display:flex;align-items:center;gap:12px;color:#b8524a;}
+  .ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(184,82,74,.5),transparent);}
+
+  /* Modal */
+  .modal-backdrop{background:rgba(20,8,12,.75);backdrop-filter:blur(6px);}
+
+  ::selection{background:#f4c7c0;color:#4a1a1a;}
+  ::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-track{background:#fdfbf7;}::-webkit-scrollbar-thumb{background:#d9b8ac;border-radius:10px;}
+
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  .fade-in{animation:fadeInUp .9s ease both;}
+</style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-top-3{top:-0.75rem}.left-1\/2{left:50%}.right-4{right:1rem}.right-6{right:1.5rem}.top-4{top:1rem}.top-6{top:1.5rem}.right-3{right:0.75rem}.top-3{top:0.75rem}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-14{margin-bottom:3.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mb-4{margin-bottom:1rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-px{height:1px}.h-16{height:4rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-16{width:4rem}.w-full{width:100%}.w-8{width:2rem}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-xl{max-width:36rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.gap-3{gap:0.75rem}.gap-8{gap:2rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.p-4{padding:1rem}.p-8{padding:2rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-28{padding-top:7rem;padding-bottom:7rem}.py-4{padding-top:1rem;padding-bottom:1rem}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[15px\]{font-size:15px}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-\[1\.85\]{line-height:1.85}.tracking-\[\.35em\]{letter-spacing:.35em}.tracking-widest{letter-spacing:0.1em}.tracking-\[\.3em\]{letter-spacing:.3em}.text-white\/80{color:rgb(255 255 255 / 0.8)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-700{transition-duration:700ms}.hover\:bg-pink-100:hover{--tw-bg-opacity:1;background-color:rgb(252 231 243 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 768px){.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:gap-14{gap:3.5rem}.md\:p-12{padding:3rem}.md\:p-14{padding:3.5rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}.md\:text-\[26px\]{font-size:26px}.md\:text-base{font-size:1rem;line-height:1.5rem}}</style></head>
+<body class="antialiased">
+
+<!-- ============ HERO ============ -->
+<section class="relative min-h-screen flex items-center justify-center px-6 bg-hero grain overflow-hidden">
+  <div id="hero-hearts" class="absolute inset-0 overflow-hidden pointer-events-none"><span class="petal" style="left: 76.3836%; font-size: 23.2031px; animation-duration: 29.4641s; animation-delay: -14.0742s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 72.8697%; font-size: 20.297px; animation-duration: 21.3832s; animation-delay: -13.4666s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 25.1964%; font-size: 20.7171px; animation-duration: 30.8539s; animation-delay: -17.3783s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 17.0005%; font-size: 19.1008px; animation-duration: 28.5509s; animation-delay: -16.3838s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 34.4261%; font-size: 27.0427px; animation-duration: 29.0596s; animation-delay: -4.67924s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 6.83175%; font-size: 23.6762px; animation-duration: 15.2746s; animation-delay: -13.1698s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 3.69733%; font-size: 12.103px; animation-duration: 16.7916s; animation-delay: -5.59597s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 55.095%; font-size: 18.7981px; animation-duration: 23.2899s; animation-delay: -1.73347s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 91.3407%; font-size: 13.1175px; animation-duration: 20.7293s; animation-delay: -0.200022s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 53.8107%; font-size: 15.3576px; animation-duration: 18.4129s; animation-delay: -2.98861s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 37.3899%; font-size: 21.8292px; animation-duration: 27.9519s; animation-delay: -3.43086s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 27.5153%; font-size: 16.1506px; animation-duration: 22.7359s; animation-delay: -18.4978s; color: rgb(192, 101, 95);">♥</span></div>
+  <div class="relative z-10 max-w-3xl text-center fade-in">
+    <div class="ornament mb-8"><span>♥</span></div>
+    <p class="hand text-2xl md:text-3xl mb-6" style="color:#8b4a44;">for you, cuttiee</p>
+    <h1 class="serif italic text-3xl md:text-5xl leading-snug" style="color:#2d2d2d;">
+      “It’s tiny. A little imperfect.<br>
+      But every page holds a memory,<br>
+      a thought, or a little piece of us.
+    </h1>
+    <p class="serif italic text-xl md:text-2xl mt-6" style="color:#5a3a34;">
+      instead of trying to make it perfect...<br>
+      <span style="color:#b8524a;">I’ll just make it honest.”</span>
+    </p>
+    <div class="ornament mt-10"><span>✦</span></div>
+    <p class="mt-14 text-xs tracking-[.35em] uppercase" style="color:#8b4a44;">scroll gently ↓</p>
+  </div>
+</section>
+
+<!-- ============ LETTERS ============ -->
+<section id="letters" class="relative py-24 px-6 overflow-hidden transition-all duration-700 bg-old">
+  <div id="letters-petals" class="absolute inset-0 overflow-hidden pointer-events-none"><span class="petal" style="left: 91.9896%; font-size: 26.367px; animation-duration: 30.1348s; animation-delay: -1.60225s; color: rgb(139, 111, 71);">❀</span><span class="petal" style="left: 14.9883%; font-size: 27.9497px; animation-duration: 22.1715s; animation-delay: -4.00468s; color: rgb(139, 111, 71);">❀</span><span class="petal" style="left: 20.1113%; font-size: 23.0315px; animation-duration: 28.3734s; animation-delay: -14.8854s; color: rgb(139, 111, 71);">❀</span><span class="petal" style="left: 4.17898%; font-size: 13.7386px; animation-duration: 22.454s; animation-delay: -1.96253s; color: rgb(139, 111, 71);">❀</span><span class="petal" style="left: 38.2902%; font-size: 11.4027px; animation-duration: 21.4562s; animation-delay: -4.15351s; color: rgb(139, 111, 71);">❀</span><span class="petal" style="left: 13.3351%; font-size: 13.7402px; animation-duration: 14.5101s; animation-delay: -13.2739s; color: rgb(139, 111, 71);">❀</span><span class="petal" style="left: 19.5028%; font-size: 16.1056px; animation-duration: 30.1489s; animation-delay: -17.279s; color: rgb(139, 111, 71);">❀</span><span class="petal" style="left: 30.9588%; font-size: 26.9218px; animation-duration: 16.2699s; animation-delay: -17.5787s; color: rgb(139, 111, 71);">❀</span></div>
+  <div class="relative z-10 max-w-4xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="hand text-xl mb-2" style="color:#8b4a44;">chapter one</p>
+      <h2 class="serif italic text-4xl md:text-5xl" style="color:#2d2d2d;">Letters from different versions of me</h2>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-8 md:gap-14 mb-12">
+      <button data-tab="old" class="tab-btn active serif italic text-lg md:text-2xl" style="color:#2d2d2d;">The Old Me</button>
+      <button data-tab="present" class="tab-btn serif italic text-lg md:text-2xl" style="color:rgba(90,58,52,.6);">The Present Me</button>
+      <button data-tab="future" class="tab-btn serif italic text-lg md:text-2xl" style="color:rgba(90,58,52,.6);">The Future Me</button>
+    </div>
+
+    <article id="letter-card" class="paper rounded-lg p-8 md:p-14 max-w-2xl mx-auto relative">
+      <div id="letter-badge" class="absolute top-6 right-6 w-10 h-10 rounded-full flex items-center justify-center" style="background:#8b6f4722;color:#8b6f47;">✒</div>
+      <p id="letter-label" class="hand text-2xl mb-6" style="color:#8b6f47;">— The Old Me</p>
+      <div id="letter-body" class="space-y-4"><p class="serif italic text-lg md:text-xl leading-relaxed fade-in" style="color: rgb(61, 45, 40); animation-delay: 0s;">If someone had told me a few months ago that I'd be making a website for a boy I met online...</p><p class="serif italic text-lg md:text-xl leading-relaxed fade-in" style="color: rgb(61, 45, 40); animation-delay: 0.12s;">I would've laughed.</p><p class="serif italic text-lg md:text-xl leading-relaxed fade-in" style="color: rgb(61, 45, 40); animation-delay: 0.24s;">I wasn't looking for anyone. In fact, I had convinced myself I didn't need anyone.</p><p class="serif italic text-lg md:text-xl leading-relaxed fade-in" style="color: rgb(61, 45, 40); animation-delay: 0.36s;">But Life ?</p><p class="serif italic text-lg md:text-xl leading-relaxed fade-in" style="color: rgb(61, 45, 40); animation-delay: 0.48s;">But... Bhagwan ji had something completely different in mind. :)</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ DO I LOVE YOU ============ -->
+<section class="relative py-28 px-6 overflow-hidden bg-lyric">
+  <div id="stars" class="absolute inset-0 overflow-hidden pointer-events-none"><span class="star" style="top: 38.9231%; left: 7.6449%; font-size: 11.2436px; animation-duration: 2.25187s; animation-delay: 0.0283808s;">✦</span><span class="star" style="top: 84.4627%; left: 98.5865%; font-size: 12.259px; animation-duration: 4.03239s; animation-delay: 2.52832s;">✦</span><span class="star" style="top: 36.981%; left: 39.584%; font-size: 14.0363px; animation-duration: 4.88584s; animation-delay: 1.20334s;">✦</span><span class="star" style="top: 94.0999%; left: 21.0282%; font-size: 11.3521px; animation-duration: 4.80297s; animation-delay: 0.0462373s;">✦</span><span class="star" style="top: 88.0318%; left: 53.9704%; font-size: 7.1884px; animation-duration: 5.56878s; animation-delay: 0.194949s;">✦</span><span class="star" style="top: 89.1558%; left: 61.6139%; font-size: 9.03187px; animation-duration: 4.4757s; animation-delay: 0.0940131s;">✦</span><span class="star" style="top: 82.2649%; left: 59.9786%; font-size: 9.2467px; animation-duration: 5.79107s; animation-delay: 0.142012s;">✦</span><span class="star" style="top: 6.71091%; left: 98.5095%; font-size: 13.6184px; animation-duration: 4.57338s; animation-delay: 0.585562s;">✦</span><span class="star" style="top: 47.5384%; left: 61.1143%; font-size: 10.4704px; animation-duration: 5.93569s; animation-delay: 0.699666s;">✦</span><span class="star" style="top: 12.9147%; left: 39.253%; font-size: 11.5535px; animation-duration: 5.12725s; animation-delay: 2.83459s;">✦</span><span class="star" style="top: 21.5031%; left: 95.6726%; font-size: 9.71302px; animation-duration: 3.69675s; animation-delay: 2.07673s;">✦</span><span class="star" style="top: 35.8002%; left: 47.166%; font-size: 10.853px; animation-duration: 3.11s; animation-delay: 1.80523s;">✦</span><span class="star" style="top: 71.1542%; left: 14.6517%; font-size: 15.9765px; animation-duration: 5.02892s; animation-delay: 0.437692s;">✦</span><span class="star" style="top: 82.875%; left: 7.11195%; font-size: 11.1391px; animation-duration: 3.23033s; animation-delay: 1.32381s;">✦</span><span class="star" style="top: 33.6541%; left: 7.0565%; font-size: 12.5493px; animation-duration: 2.79559s; animation-delay: 2.78781s;">✦</span><span class="star" style="top: 28.469%; left: 12.6912%; font-size: 10.8366px; animation-duration: 2.64679s; animation-delay: 1.46241s;">✦</span><span class="star" style="top: 84.8209%; left: 3.70264%; font-size: 11.6212px; animation-duration: 2.01021s; animation-delay: 0.719151s;">✦</span><span class="star" style="top: 16.7779%; left: 37.8164%; font-size: 13.2092px; animation-duration: 3.132s; animation-delay: 2.96419s;">✦</span><span class="star" style="top: 35.6106%; left: 78.1033%; font-size: 6.38579px; animation-duration: 2.12018s; animation-delay: 0.312946s;">✦</span><span class="star" style="top: 59.6332%; left: 0.970871%; font-size: 9.98093px; animation-duration: 2.01434s; animation-delay: 1.22562s;">✦</span><span class="star" style="top: 26.424%; left: 57.8892%; font-size: 9.40268px; animation-duration: 2.17336s; animation-delay: 1.62306s;">✦</span><span class="star" style="top: 73.4945%; left: 19.5701%; font-size: 15.2325px; animation-duration: 5.87375s; animation-delay: 1.00948s;">✦</span><span class="star" style="top: 74.6061%; left: 89.3032%; font-size: 8.61616px; animation-duration: 2.16616s; animation-delay: 0.934184s;">✦</span><span class="star" style="top: 4.58413%; left: 13.5025%; font-size: 8.10302px; animation-duration: 4.99514s; animation-delay: 1.42771s;">✦</span><span class="star" style="top: 56.0737%; left: 37.1715%; font-size: 12.8332px; animation-duration: 5.91324s; animation-delay: 2.74855s;">✦</span></div>
+  <div class="relative z-10 max-w-2xl mx-auto text-center">
+    <p class="hand text-2xl mb-3" style="color:#f4c7c0;">you asked me once,</p>
+    <h2 class="serif italic text-4xl md:text-6xl mb-10" style="color:#fdf3e8;">“Do you love me?”</h2>
+    <button id="do-btn" class="do-btn px-10 py-4 rounded-full serif italic text-xl md:text-2xl inline-flex items-center gap-3">
+      <span class="beat">♥</span> Do I love you
+    </button>
+    <p class="mt-6 text-sm italic" style="color:rgba(244,199,192,.7);">(tap it, please)</p>
+  </div>
+</section>
+
+<!-- Lyrics modal -->
+<div id="lyrics-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+  <div class="relative bg-lyric rounded-2xl max-w-xl w-full p-8 md:p-12 shadow-2xl overflow-hidden">
+    <div id="modal-stars" class="absolute inset-0 overflow-hidden pointer-events-none"><span class="star" style="top: 55.9758%; left: 4.61613%; font-size: 6.78037px; animation-duration: 5.2562s; animation-delay: 1.15924s;">✦</span><span class="star" style="top: 38.4078%; left: 95.4527%; font-size: 11.3447px; animation-duration: 4.36967s; animation-delay: 0.106779s;">✦</span><span class="star" style="top: 87.7963%; left: 27.5469%; font-size: 7.0976px; animation-duration: 5.6689s; animation-delay: 2.85082s;">✦</span><span class="star" style="top: 16.1051%; left: 37.5945%; font-size: 15.5802px; animation-duration: 4.87173s; animation-delay: 0.278191s;">✦</span><span class="star" style="top: 39.5465%; left: 16.7519%; font-size: 9.09703px; animation-duration: 3.36499s; animation-delay: 2.80508s;">✦</span><span class="star" style="top: 16.3975%; left: 11.4618%; font-size: 6.43297px; animation-duration: 2.88809s; animation-delay: 0.686779s;">✦</span><span class="star" style="top: 50.625%; left: 7.975%; font-size: 13.4208px; animation-duration: 4.14536s; animation-delay: 0.274273s;">✦</span><span class="star" style="top: 88.4205%; left: 1.00038%; font-size: 8.30394px; animation-duration: 3.65368s; animation-delay: 1.82244s;">✦</span><span class="star" style="top: 32.9453%; left: 61.3996%; font-size: 7.38371px; animation-duration: 5.51692s; animation-delay: 0.704322s;">✦</span><span class="star" style="top: 93.377%; left: 58.6374%; font-size: 8.39352px; animation-duration: 5.17365s; animation-delay: 2.81899s;">✦</span><span class="star" style="top: 12.4312%; left: 59.6676%; font-size: 8.32626px; animation-duration: 5.91511s; animation-delay: 2.44693s;">✦</span><span class="star" style="top: 6.33985%; left: 47.6768%; font-size: 11.9303px; animation-duration: 4.24323s; animation-delay: 2.21154s;">✦</span><span class="star" style="top: 56.6342%; left: 30.5809%; font-size: 11.7391px; animation-duration: 4.11053s; animation-delay: 0.861726s;">✦</span><span class="star" style="top: 29.1958%; left: 51.4949%; font-size: 13.1024px; animation-duration: 3.16338s; animation-delay: 0.333051s;">✦</span><span class="star" style="top: 60.6094%; left: 37.0961%; font-size: 11.4501px; animation-duration: 2.18749s; animation-delay: 1.53453s;">✦</span><span class="star" style="top: 82.0937%; left: 51.0939%; font-size: 7.32821px; animation-duration: 4.38458s; animation-delay: 2.11917s;">✦</span><span class="star" style="top: 94.8308%; left: 62.8406%; font-size: 6.95235px; animation-duration: 2.93707s; animation-delay: 1.79584s;">✦</span><span class="star" style="top: 31.7398%; left: 61.4244%; font-size: 13.9058px; animation-duration: 5.15309s; animation-delay: 2.26735s;">✦</span></div>
+    <button id="close-lyrics" class="absolute top-4 right-4 text-white/80 hover:text-white text-xl">✕</button>
+    <div class="relative z-10 text-center">
+      <p class="hand text-xl mb-1" style="color:#f4c7c0;">a little song for you</p>
+      <h3 class="serif italic text-3xl md:text-4xl mb-2" style="color:#fdf3e8;">Kya Tujhe</h3>
+      <div class="w-16 h-px mx-auto mb-8" style="background:rgba(244,199,192,.5);"></div>
+      <div id="lyrics-list" class="space-y-4"><p class="serif italic text-lg md:text-xl fade-in" style="color: rgb(253, 243, 232); animation-delay: 0.2s;">kya tujhe ab ye dil bataye <span style="font-style:normal;">❤️</span></p><p class="serif italic text-lg md:text-xl fade-in" style="color: rgb(253, 243, 232); animation-delay: 0.55s;">tujhpe kitna mujhe pyar aaye <span style="font-style:normal;">🥺</span></p><p class="serif italic text-lg md:text-xl fade-in" style="color: rgb(253, 243, 232); animation-delay: 0.9s;">aasuo se likh du mai tujhko <span style="font-style:normal;">✍️🌹</span></p><p class="serif italic text-lg md:text-xl fade-in" style="color: rgb(253, 243, 232); animation-delay: 1.25s;">koi mere bin padh hi na paaye <span style="font-style:normal;">🔒</span></p><p class="serif italic text-lg md:text-xl fade-in" style="color: rgb(253, 243, 232); animation-delay: 1.6s;">Jin aankho mai tu rehta hai <span style="font-style:normal;">👀✨</span></p><p class="serif italic text-lg md:text-xl fade-in" style="color: rgb(253, 243, 232); animation-delay: 1.95s;">sadiyo tak vo aankhein na kholu <span style="font-style:normal;">🙈❤️</span></p></div>
+      <div class="mt-8 text-xs tracking-widest uppercase" style="color:rgba(244,199,192,.7);">— every word, i mean it —</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ OPEN WHEN ============ -->
+<section class="relative py-24 px-6 overflow-hidden bg-envelopes">
+  <div id="env-petals" class="absolute inset-0 overflow-hidden pointer-events-none"><span class="petal" style="left: 7.51033%; font-size: 25.951px; animation-duration: 25.3498s; animation-delay: -17.3805s; color: rgb(200, 138, 138);">❀</span><span class="petal" style="left: 89.3372%; font-size: 17.6885px; animation-duration: 18.1838s; animation-delay: -13.9191s; color: rgb(200, 138, 138);">❀</span><span class="petal" style="left: 67.378%; font-size: 23.2685px; animation-duration: 22.9143s; animation-delay: -7.41389s; color: rgb(200, 138, 138);">❀</span><span class="petal" style="left: 77.4248%; font-size: 14.8686px; animation-duration: 26.8151s; animation-delay: -9.64932s; color: rgb(200, 138, 138);">❀</span><span class="petal" style="left: 14.6581%; font-size: 18.9741px; animation-duration: 18.2043s; animation-delay: -15.4943s; color: rgb(200, 138, 138);">❀</span><span class="petal" style="left: 63.7856%; font-size: 14.77px; animation-duration: 17.5362s; animation-delay: -1.83028s; color: rgb(200, 138, 138);">❀</span><span class="petal" style="left: 0.956686%; font-size: 10.061px; animation-duration: 18.1953s; animation-delay: -12.4494s; color: rgb(200, 138, 138);">❀</span><span class="petal" style="left: 77.2168%; font-size: 11.0029px; animation-duration: 23.583s; animation-delay: -2.74244s; color: rgb(200, 138, 138);">❀</span><span class="petal" style="left: 91.3282%; font-size: 26.0132px; animation-duration: 31.3321s; animation-delay: -5.95639s; color: rgb(200, 138, 138);">❀</span><span class="petal" style="left: 80.397%; font-size: 22.6247px; animation-duration: 31.2132s; animation-delay: -19.0702s; color: rgb(200, 138, 138);">❀</span></div>
+  <div class="relative z-10 max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="hand text-xl mb-2" style="color:#8b4a44;">little envelopes,</p>
+      <h2 class="serif italic text-4xl md:text-5xl" style="color:#2d2d2d;">Open when...</h2>
+      <p class="text-sm mt-3" style="color:rgba(90,58,52,.7);">(tap any envelope, whenever you need it)</p>
+    </div>
+    <div id="envelopes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"><div class="card-lift w-full relative fade-in" style="min-height: 340px; animation-delay: 0s;">
+    <div class="front flip-face visible-face rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer shadow-xl" style="background:linear-gradient(135deg,#f9dcc4 0%,#eab391 100%);min-height:340px;">
+      <div class="wax-seal w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-6">💤</div>
+      <h3 class="serif italic text-2xl md:text-[26px] leading-snug" style="color:#8b5a3c;">Open when you are tired</h3>
+      <p class="mt-6 text-xs tracking-[.3em] uppercase" style="color:#8b5a3c;">tap to open</p>
+    </div>
+    <div class="back flip-face hidden-face rounded-2xl p-8 relative overflow-hidden shadow-xl" style="background:#fefcf6;min-height:340px;border:1px solid #8b5a3c33;box-shadow:0 30px 60px -20px rgba(120,60,40,.25);">
+      <button class="close-env absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center hover:bg-pink-100 transition text-lg" style="color:#8b5a3c;">✕</button>
+      <p class="hand text-2xl mb-4" style="color:#8b5a3c;">💤 you are tired</p>
+      <div class="space-y-2">
+        <p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">I wish I could be there on the days you're exhausted.</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">Not to solve everything.</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">Just to sit beside you.</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">Maybe talk. Maybe stay quiet.</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">Maybe just remind you that you're doing better than you think.</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">I fell in love with your dreams too ..so please take care of the person chasing them .</p>
+      </div>
+    </div></div><div class="card-lift w-full relative fade-in" style="min-height: 340px; animation-delay: 0.18s;">
+    <div class="front flip-face visible-face rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer shadow-xl" style="background:linear-gradient(135deg,#f4c7c0 0%,#d68a94 100%);min-height:340px;">
+      <div class="wax-seal w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-6">🫂</div>
+      <h3 class="serif italic text-2xl md:text-[26px] leading-snug" style="color:#8b3a4a;">Open when you miss me</h3>
+      <p class="mt-6 text-xs tracking-[.3em] uppercase" style="color:#8b3a4a;">tap to open</p>
+    </div>
+    <div class="back flip-face hidden-face rounded-2xl p-8 relative overflow-hidden shadow-xl" style="background:#fefcf6;min-height:340px;border:1px solid #8b3a4a33;box-shadow:0 30px 60px -20px rgba(120,60,40,.25);">
+      <button class="close-env absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center hover:bg-pink-100 transition text-lg" style="color:#8b3a4a;">✕</button>
+      <p class="hand text-2xl mb-4" style="color:#8b3a4a;">🫂 you miss me</p>
+      <div class="space-y-2">
+        <p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">I wish I could magically appear whenever you missed me .</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">If you miss me...</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">Call me.</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">If you can't call me... Text me.</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">If you can't text me...</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">Just know that somewhere, there's a girl who'll be really happy the next time your name pops up on her phone.</p>
+      </div>
+    </div></div><div class="card-lift w-full relative fade-in" style="min-height: 340px; animation-delay: 0.36s;">
+    <div class="front flip-face visible-face rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer shadow-xl" style="background:linear-gradient(135deg,#e4dced 0%,#b8a8cf 100%);min-height:340px;">
+      <div class="wax-seal w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-6">🤍</div>
+      <h3 class="serif italic text-2xl md:text-[26px] leading-snug" style="color:#5a4a7a;">Open when you feel alone</h3>
+      <p class="mt-6 text-xs tracking-[.3em] uppercase" style="color:#5a4a7a;">tap to open</p>
+    </div>
+    <div class="back flip-face hidden-face rounded-2xl p-8 relative overflow-hidden shadow-xl" style="background:#fefcf6;min-height:340px;border:1px solid #5a4a7a33;box-shadow:0 30px 60px -20px rgba(120,60,40,.25);">
+      <button class="close-env absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center hover:bg-pink-100 transition text-lg" style="color:#5a4a7a;">✕</button>
+      <p class="hand text-2xl mb-4" style="color:#5a4a7a;">🤍 you feel alone</p>
+      <div class="space-y-2">
+        <p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">Alone</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">Never In this fucking life I want you to feel that you are alone or unloved .</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">You are not alone baccha .</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">Maybe I can't always sit beside you. Maybe I can't hug you when everything feels too much. Maybe all I have are calls, messages, and silly little texts.</p><p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">If no one ever told you , let me say : I love you and I love you and I only loveee youuuu</p>
+      </div>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- ============ FINAL LETTER ============ -->
+<section class="relative py-28 px-6 bg-parchment grain overflow-hidden">
+  <div id="final-hearts" class="absolute inset-0 overflow-hidden pointer-events-none"><span class="petal" style="left: 67.1425%; font-size: 17.321px; animation-duration: 30.8542s; animation-delay: -8.00985s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 16.2653%; font-size: 25.25px; animation-duration: 30.7161s; animation-delay: -9.56095s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 67.9072%; font-size: 22.4548px; animation-duration: 26.8026s; animation-delay: -1.82136s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 16.9118%; font-size: 26.1604px; animation-duration: 14.9315s; animation-delay: -4.36847s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 67.4341%; font-size: 20.7478px; animation-duration: 14.603s; animation-delay: -14.4764s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 24.6789%; font-size: 24.6978px; animation-duration: 18.7751s; animation-delay: -12.6404s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 18.212%; font-size: 21.019px; animation-duration: 21.154s; animation-delay: -9.1677s; color: rgb(192, 101, 95);">♥</span><span class="petal" style="left: 95.7139%; font-size: 15.3738px; animation-duration: 22.9987s; animation-delay: -0.366617s; color: rgb(192, 101, 95);">♥</span></div>
+  <div class="relative z-10 max-w-3xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <p class="hand text-xl mb-1" style="color:#8b4a44;">and now the final one —</p>
+      <div class="ornament mt-4"><span>✉</span></div>
+    </div>
+    <article class="paper rounded-md p-8 md:p-14 relative reveal">
+      <div class="absolute -top-3 left-1/2 -translate-x-1/2 wax-seal w-12 h-12 rounded-full flex items-center justify-center text-lg">S</div>
+      <h3 class="serif italic text-3xl md:text-4xl mt-4 mb-8" style="color:#5a2a26;">Dear cuttiee,,</h3>
+      <div id="final-body" class="space-y-4"><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">I don't really know how to start this.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">Maybe with a thank you.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">Thank you for replying to that one conversation that neither of us knew would become something so important.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">It's strange how life works.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">A few months ago, you were just another person on my screen.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">Today, you're the person whose calls I wait for, whose happiness I pray for, and whose dreams I genuinely want to see come true.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">I don't think you realise how many ordinary moments of my day have your name in them.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">Sometimes it's seeing a reel and thinking, 'He would laugh at this.'</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">Sometimes it's waiting for your call.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">Sometimes it's smiling at a notification before I've even read the message.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">Sometimes it's just wondering how your day went.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">You became part of my routine so quietly that I don't even remember when it happened.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">I hope life is kind to you.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">I hope you achieve everything you've ever worked so hard for.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">I hope one day you look at yourself and feel proud, because I already am.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">And if there are days when you doubt yourself, I hope you borrow a little of the faith I have in you until you find your own again.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">More than anything, I hope you stay the person I met.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">The one who makes me laugh.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">The one whose voice feels like comfort after a long day.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">The one who unknowingly made an online conversation become one of my favourite parts of life.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">I don't know what the future looks like.</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">But I do know this—</p><p class="serif italic leading-[1.85]" style="color: rgb(61, 35, 24); font-size: 17px;">I'm really, really grateful that in a world full of millions of people, I happened to meet you.</p></div>
+      <div class="mt-14 text-right">
+        <p class="serif italic text-lg mb-3" style="color:#5a2a26;">With all my love,</p>
+        <p class="signature">Sita 🤍</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative py-24 px-6 bg-footer grain text-center overflow-hidden">
+  <div id="footer-petals" class="absolute inset-0 overflow-hidden pointer-events-none"><span class="petal" style="left: 36.452%; font-size: 14.4257px; animation-duration: 28.0153s; animation-delay: -10.3107s; color: rgb(209, 154, 144);">❀</span><span class="petal" style="left: 62.232%; font-size: 10.3959px; animation-duration: 30.4654s; animation-delay: -1.98962s; color: rgb(209, 154, 144);">❀</span><span class="petal" style="left: 5.83784%; font-size: 26.8762px; animation-duration: 16.4014s; animation-delay: -13.9618s; color: rgb(209, 154, 144);">❀</span><span class="petal" style="left: 80.8515%; font-size: 21.2014px; animation-duration: 18.4197s; animation-delay: -10.0237s; color: rgb(209, 154, 144);">❀</span><span class="petal" style="left: 57.4254%; font-size: 25.9681px; animation-duration: 31.7385s; animation-delay: -0.933802s; color: rgb(209, 154, 144);">❀</span><span class="petal" style="left: 29.6059%; font-size: 26.067px; animation-duration: 27.405s; animation-delay: -11.3529s; color: rgb(209, 154, 144);">❀</span><span class="petal" style="left: 30.8614%; font-size: 18.3527px; animation-duration: 30.1705s; animation-delay: -0.721371s; color: rgb(209, 154, 144);">❀</span><span class="petal" style="left: 47.0336%; font-size: 27.4045px; animation-duration: 31.372s; animation-delay: -18.3727s; color: rgb(209, 154, 144);">❀</span></div>
+  <div class="relative z-10 max-w-2xl mx-auto reveal">
+    <div class="ornament mb-10"><span>☾</span></div>
+    <p class="serif italic text-xl md:text-2xl leading-relaxed mb-6" style="color:#3d2318;">More than anything, I just want life to be gentle with you.</p>
+    <p class="serif italic text-lg md:text-xl leading-relaxed mb-10" style="color:rgba(61,35,24,.9);">
+      I hope your dreams come true. I hope you laugh a lot.<br>
+      I hope you find reasons to smile even on difficult days.
+    </p>
+    <div class="ornament mb-8"><span>♥</span></div>
+    <p class="hand text-2xl" style="color:#8b4a44;">Written with a lot of love</p>
+    <p class="hand text-lg mt-1" style="color:rgba(139,74,68,.8);">(and probably while smiling)</p>
+    <p class="serif italic text-2xl mt-6" style="color:#8b4a44;">...</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Data ===== */
+const LETTERS = {
+  old: {
+    label:"The Old Me", accent:"#8b6f47", bg:"bg-old",
+    para:[
+      "If someone had told me a few months ago that I'd be making a website for a boy I met online...",
+      "I would've laughed.",
+      "I wasn't looking for anyone. In fact, I had convinced myself I didn't need anyone.",
+      "But Life ?",
+      "But... Bhagwan ji had something completely different in mind. :)"
+    ]
+  },
+  present: {
+    label:"The Present Me", accent:"#b8524a", bg:"bg-present",
+    para:[
+      "I think I love you in the simplest ways.",
+      "I love waiting for your calls. I love hearing your voice after a long day. I love that somehow, even the most random conversations with you become my favourite part of the day.",
+      "I think I love you 🙈"
+    ]
+  },
+  future: {
+    label:"The Future Me", accent:"#7a5c8a", bg:"bg-future",
+    para:[
+      "This is me writing from a future I hope we get to see.",
+      "I don't know where life has taken us. Maybe we're still long distance. Maybe we're finally sitting next to each other instead of staring at our phones.",
+      "Whatever life looks like... I just hope we're still talking. Still laughing. Still telling each other about our day.",
+      "Because somewhere along the way, those little conversations became my favourite part of life."
+    ]
+  }
+};
+
+const LYRICS = [
+  { t:"kya tujhe ab ye dil bataye", e:"❤️" },
+  { t:"tujhpe kitna mujhe pyar aaye", e:"🥺" },
+  { t:"aasuo se likh du mai tujhko", e:"✍️🌹" },
+  { t:"koi mere bin padh hi na paaye", e:"🔒" },
+  { t:"Jin aankho mai tu rehta hai", e:"👀✨" },
+  { t:"sadiyo tak vo aankhein na kholu", e:"🙈❤️" }
+];
+
+const ENVELOPES = [
+  { key:"tired", title:"Open when you are tired", emoji:"💤",
+    bg:"linear-gradient(135deg,#f9dcc4 0%,#eab391 100%)", accent:"#8b5a3c",
+    lines:[
+      "I wish I could be there on the days you're exhausted.",
+      "Not to solve everything.",
+      "Just to sit beside you.",
+      "Maybe talk. Maybe stay quiet.",
+      "Maybe just remind you that you're doing better than you think.",
+      "I fell in love with your dreams too ..so please take care of the person chasing them ."
+    ]},
+  { key:"miss", title:"Open when you miss me", emoji:"🫂",
+    bg:"linear-gradient(135deg,#f4c7c0 0%,#d68a94 100%)", accent:"#8b3a4a",
+    lines:[
+      "I wish I could magically appear whenever you missed me .",
+      "If you miss me...",
+      "Call me.",
+      "If you can't call me... Text me.",
+      "If you can't text me...",
+      "Just know that somewhere, there's a girl who'll be really happy the next time your name pops up on her phone."
+    ]},
+  { key:"alone", title:"Open when you feel alone", emoji:"🤍",
+    bg:"linear-gradient(135deg,#e4dced 0%,#b8a8cf 100%)", accent:"#5a4a7a",
+    lines:[
+      "Alone",
+      "Never In this fucking life I want you to feel that you are alone or unloved .",
+      "You are not alone baccha .",
+      "Maybe I can't always sit beside you. Maybe I can't hug you when everything feels too much. Maybe all I have are calls, messages, and silly little texts.",
+      "If no one ever told you , let me say : I love you and I love you and I only loveee youuuu"
+    ]}
+];
+
+const FINAL_LETTER = [
+  "I don't really know how to start this.",
+  "Maybe with a thank you.",
+  "Thank you for replying to that one conversation that neither of us knew would become something so important.",
+  "It's strange how life works.",
+  "A few months ago, you were just another person on my screen.",
+  "Today, you're the person whose calls I wait for, whose happiness I pray for, and whose dreams I genuinely want to see come true.",
+  "I don't think you realise how many ordinary moments of my day have your name in them.",
+  "Sometimes it's seeing a reel and thinking, 'He would laugh at this.'",
+  "Sometimes it's waiting for your call.",
+  "Sometimes it's smiling at a notification before I've even read the message.",
+  "Sometimes it's just wondering how your day went.",
+  "You became part of my routine so quietly that I don't even remember when it happened.",
+  "I hope life is kind to you.",
+  "I hope you achieve everything you've ever worked so hard for.",
+  "I hope one day you look at yourself and feel proud, because I already am.",
+  "And if there are days when you doubt yourself, I hope you borrow a little of the faith I have in you until you find your own again.",
+  "More than anything, I hope you stay the person I met.",
+  "The one who makes me laugh.",
+  "The one whose voice feels like comfort after a long day.",
+  "The one who unknowingly made an online conversation become one of my favourite parts of life.",
+  "I don't know what the future looks like.",
+  "But I do know this—",
+  "I'm really, really grateful that in a world full of millions of people, I happened to meet you."
+];
+
+/* ===== Floating spawners ===== */
+function spawnItems(el, count, glyph, color){
+  for(let i=0;i<count;i++){
+    const s=document.createElement('span');
+    s.className='petal';
+    s.textContent=glyph;
+    s.style.left=(Math.random()*100)+'%';
+    s.style.fontSize=(10+Math.random()*18)+'px';
+    s.style.animationDuration=(14+Math.random()*18)+'s';
+    s.style.animationDelay=(-Math.random()*20)+'s';
+    s.style.color=color;
+    el.appendChild(s);
+  }
+}
+function spawnStars(el, count){
+  for(let i=0;i<count;i++){
+    const s=document.createElement('span');
+    s.className='star';
+    s.textContent='✦';
+    s.style.top=(Math.random()*100)+'%';
+    s.style.left=(Math.random()*100)+'%';
+    s.style.fontSize=(6+Math.random()*10)+'px';
+    s.style.animationDuration=(2+Math.random()*4)+'s';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    el.appendChild(s);
+  }
+}
+spawnItems(document.getElementById('hero-hearts'), 12, '♥', '#c0655f');
+spawnItems(document.getElementById('letters-petals'), 8, '❀', '#8b6f47');
+spawnItems(document.getElementById('env-petals'), 10, '❀', '#c88a8a');
+spawnItems(document.getElementById('final-hearts'), 8, '♥', '#c0655f');
+spawnItems(document.getElementById('footer-petals'), 8, '❀', '#d19a90');
+spawnStars(document.getElementById('stars'), 25);
+spawnStars(document.getElementById('modal-stars'), 18);
+
+/* ===== Letters tab logic ===== */
+const section = document.getElementById('letters');
+const badge = document.getElementById('letter-badge');
+const label = document.getElementById('letter-label');
+const body  = document.getElementById('letter-body');
+
+function renderLetter(key){
+  const l = LETTERS[key];
+  section.classList.remove('bg-old','bg-present','bg-future');
+  section.classList.add(l.bg);
+  badge.style.background = l.accent + '22';
+  badge.style.color = l.accent;
+  label.style.color = l.accent;
+  label.textContent = '— ' + l.label;
+  body.innerHTML = '';
+  l.para.forEach((line,i)=>{
+    const p = document.createElement('p');
+    p.className = 'serif italic text-lg md:text-xl leading-relaxed fade-in';
+    p.style.color = '#3d2d28';
+    p.style.animationDelay = (i*.12) + 's';
+    p.textContent = line;
+    body.appendChild(p);
+  });
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    const active = b.dataset.tab === key;
+    b.classList.toggle('active', active);
+    b.style.color = active ? '#2d2d2d' : 'rgba(90,58,52,.6)';
+  });
+}
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click', ()=> renderLetter(b.dataset.tab));
+});
+renderLetter('old');
+
+/* ===== Lyrics modal ===== */
+const modal = document.getElementById('lyrics-modal');
+const lyricsList = document.getElementById('lyrics-list');
+LYRICS.forEach((l,i)=>{
+  const p=document.createElement('p');
+  p.className='serif italic text-lg md:text-xl fade-in';
+  p.style.color='#fdf3e8';
+  p.style.animationDelay=(i*.35 + .2)+'s';
+  p.innerHTML = l.t + ' <span style="font-style:normal;">'+l.e+'</span>';
+  lyricsList.appendChild(p);
+});
+function openModal(){ modal.classList.remove('hidden'); modal.classList.add('flex'); }
+function closeModal(){ modal.classList.add('hidden'); modal.classList.remove('flex'); }
+document.getElementById('do-btn').addEventListener('click', openModal);
+document.getElementById('close-lyrics').addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+
+/* ===== Envelopes ===== */
+const grid = document.getElementById('envelopes-grid');
+ENVELOPES.forEach((item,idx)=>{
+  const wrap = document.createElement('div');
+  wrap.className = 'card-lift w-full relative fade-in';
+  wrap.style.minHeight = '340px';
+  wrap.style.animationDelay = (idx*.18)+'s';
+  wrap.innerHTML = `
+    <div class="front flip-face visible-face rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer shadow-xl" style="background:${item.bg};min-height:340px;">
+      <div class="wax-seal w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-6">${item.emoji}</div>
+      <h3 class="serif italic text-2xl md:text-[26px] leading-snug" style="color:${item.accent};">${item.title}</h3>
+      <p class="mt-6 text-xs tracking-[.3em] uppercase" style="color:${item.accent};">tap to open</p>
+    </div>
+    <div class="back flip-face hidden-face rounded-2xl p-8 relative overflow-hidden shadow-xl" style="background:#fefcf6;min-height:340px;border:1px solid ${item.accent}33;box-shadow:0 30px 60px -20px rgba(120,60,40,.25);">
+      <button class="close-env absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center hover:bg-pink-100 transition text-lg" style="color:${item.accent};">✕</button>
+      <p class="hand text-2xl mb-4" style="color:${item.accent};">${item.emoji} ${item.title.replace('Open when ','')}</p>
+      <div class="space-y-2">
+        ${item.lines.map(l=>`<p class="serif italic text-[15px] md:text-base leading-relaxed" style="color:#3d2d28;">${l}</p>`).join('')}
+      </div>
+    </div>`;
+  const front = wrap.querySelector('.front');
+  const back  = wrap.querySelector('.back');
+  front.addEventListener('click', ()=>{
+    front.classList.replace('visible-face','hidden-face');
+    back.classList.replace('hidden-face','visible-face');
+  });
+  wrap.querySelector('.close-env').addEventListener('click', (e)=>{
+    e.stopPropagation();
+    back.classList.replace('visible-face','hidden-face');
+    front.classList.replace('hidden-face','visible-face');
+  });
+  grid.appendChild(wrap);
+});
+
+/* ===== Final letter body ===== */
+const fb = document.getElementById('final-body');
+FINAL_LETTER.forEach(line=>{
+  const p=document.createElement('p');
+  p.className='serif italic leading-[1.85]';
+  p.style.color='#3d2318';
+  p.style.fontSize='17px';
+  p.textContent=line;
+  fb.appendChild(p);
+});
+
+/* ===== Reveal on scroll ===== */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script defer="" src="./for-you_files/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;7f7b0fd8732c4326aae4b9d58d5c514a&quot;,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a14a8c8d89d14e88',t:'MTc4Mjk2Mjc4Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; visibility: hidden;" src="./for-you_files/saved_resource.html"></iframe>
+
+</body></html>
